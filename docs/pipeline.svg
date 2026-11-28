@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="840" viewBox="0 0 1180 840" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c959f"/>
+    </marker>
+    <style>
+      .band { fill:#57606a; font-size:11px; letter-spacing:1.4px; font-weight:600; }
+      .ttl  { fill:#1f2328; font-size:13px; font-weight:600; }
+      .txt  { fill:#3d444d; font-size:11.5px; }
+      .mono { fill:#3d444d; font-size:11px; font-family:Consolas, Menlo, monospace; }
+      .box  { stroke-width:1.2; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="840" fill="#ffffff"/>
+
+  <!-- ================= BAND 1: OFFLINE ================= -->
+  <text class="band" x="40" y="34">OFFLINE — ONCE PER RUN (TASKS 1.1, 1.2 AND THE INDEX; NO MODEL CALLS)</text>
+
+  <rect class="box" x="40" y="48" width="196" height="118" rx="7" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="ttl" x="54" y="70">HTML documents</text>
+  <text class="txt" x="54" y="90">40 files: annual reports,</text>
+  <text class="txt" x="54" y="106">one earnings call and one</text>
+  <text class="txt" x="54" y="122">broker research report</text>
+  <text class="txt" x="54" y="138">per company</text>
+
+  <rect class="box" x="262" y="48" width="196" height="118" rx="7" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="ttl" x="276" y="70">Metadata + registry</text>
+  <text class="txt" x="276" y="90">company, fiscal year and</text>
+  <text class="txt" x="276" y="106">doc type from the first lines</text>
+  <text class="txt" x="276" y="122">(cover, broker line, auditor</text>
+  <text class="txt" x="276" y="138">heading) → registry of</text>
+  <text class="txt" x="276" y="154">companies, brokers, auditors</text>
+
+  <rect class="box" x="484" y="48" width="196" height="118" rx="7" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="ttl" x="498" y="70">Block walk + tables</text>
+  <text class="txt" x="498" y="90">h2/h3 → sections, p/ul →</text>
+  <text class="txt" x="498" y="106">text, tables via</text>
+  <text class="mono" x="498" y="122">table_to_text:</text>
+  <text class="mono" x="498" y="138">Row | 2025: 2,710.4</text>
+  <text class="txt" x="498" y="154">caption (unit) on top</text>
+
+  <rect class="box" x="706" y="48" width="196" height="118" rx="7" fill="#eaf6ec" stroke="#4c9a5c"/>
+  <text class="ttl" x="720" y="70">Section packing</text>
+  <text class="txt" x="720" y="90">a chunk never mixes</text>
+  <text class="txt" x="720" y="106">sections; ≤ 1,500 chars;</text>
+  <text class="txt" x="720" y="122">oversized tables split by</text>
+  <text class="txt" x="720" y="138">lines, caption repeated;</text>
+  <text class="txt" x="720" y="154">contextual header per chunk</text>
+
+  <rect class="box" x="928" y="48" width="212" height="118" rx="7" fill="#e8f1fd" stroke="#0969da"/>
+  <text class="ttl" x="942" y="70">BM25 index</text>
+  <text class="mono" x="942" y="90">rank_bm25, k1 = 0.4</text>
+  <text class="txt" x="942" y="108">letter/digit tokens, one</text>
+  <text class="txt" x="942" y="124">trailing “s” stripped, so</text>
+  <text class="txt" x="942" y="140">“borrowings” matches</text>
+  <text class="txt" x="942" y="156">“borrowing”</text>
+
+  <line x1="236" y1="107" x2="262" y2="107" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="458" y1="107" x2="484" y2="107" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="680" y1="107" x2="706" y2="107" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="902" y1="107" x2="928" y2="107" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- ================= BAND 2: ONLINE ================= -->
+  <text class="band" x="40" y="212">ONLINE — PER QUESTION (TASKS 2 AND 3)</text>
+
+  <rect class="box" x="40" y="226" width="176" height="128" rx="7" fill="#eaf6ec" stroke="#4c9a5c"/>
+  <text class="ttl" x="54" y="248">parse_query</text>
+  <text class="txt" x="54" y="268">companies (even ones</text>
+  <text class="txt" x="54" y="284">not in the corpus), fiscal</text>
+  <text class="txt" x="54" y="300">year, doc type — fully</text>
+  <text class="txt" x="54" y="316">deterministic rules over</text>
+  <text class="txt" x="54" y="332">the registry and capitalised</text>
+  <text class="txt" x="54" y="348">spans</text>
+
+  <rect class="box" x="232" y="226" width="176" height="128" rx="7" fill="#e8f1fd" stroke="#0969da"/>
+  <text class="ttl" x="246" y="248">Metadata filter</text>
+  <text class="txt" x="246" y="268">one pool per queried</text>
+  <text class="txt" x="246" y="284">company; doc type from</text>
+  <text class="txt" x="246" y="304">the query; annual reports</text>
+  <text class="txt" x="246" y="320">of the asked year, falling</text>
+  <text class="txt" x="246" y="336">back to next year’s report</text>
+  <text class="txt" x="246" y="352">(it repeats the prior column)</text>
+
+  <rect class="box" x="424" y="226" width="176" height="128" rx="7" fill="#e8f1fd" stroke="#0969da"/>
+  <text class="ttl" x="438" y="248">BM25 scores</text>
+  <text class="txt" x="438" y="268">synonym expansion</text>
+  <text class="txt" x="438" y="284">(headcount ↔ employees);</text>
+  <text class="txt" x="438" y="300">company and year tokens</text>
+  <text class="txt" x="438" y="316">dropped — the filter already</text>
+  <text class="txt" x="438" y="332">pinned them, they only</text>
+  <text class="txt" x="438" y="348">boost prose noise</text>
+
+  <rect class="box" x="616" y="226" width="176" height="128" rx="7" fill="#e8f1fd" stroke="#0969da"/>
+  <text class="ttl" x="630" y="248">Allocation</text>
+  <text class="txt" x="630" y="268">one company → top 5;</text>
+  <text class="txt" x="630" y="284">comparison → 2 + 2 per</text>
+  <text class="txt" x="630" y="304">company, sections kept</text>
+  <text class="txt" x="630" y="320">distinct; slot 2 upgraded to</text>
+  <text class="txt" x="630" y="336">the best table chunk of</text>
+  <text class="txt" x="630" y="352">another section</text>
+
+  <rect class="box" x="808" y="226" width="176" height="128" rx="7" fill="#fff3d1" stroke="#bf8700"/>
+  <text class="ttl" x="822" y="248">Abstention</text>
+  <text class="mono" x="822" y="268">[] if:</text>
+  <text class="txt" x="822" y="286">no queried company is in</text>
+  <text class="txt" x="822" y="302">the corpus, or no report</text>
+  <text class="txt" x="822" y="318">covers the asked year, or</text>
+  <text class="txt" x="822" y="334">the LLM answerability check</text>
+  <text class="txt" x="822" y="350">finds the fact in no chunk</text>
+
+  <rect class="box" x="1000" y="226" width="140" height="128" rx="7" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="ttl" x="1014" y="248">≤ 5 chunks</text>
+  <text class="txt" x="1014" y="268">each with a header:</text>
+  <text class="mono" x="1014" y="286">source | company |</text>
+  <text class="mono" x="1014" y="302">fiscal_year | doc_type</text>
+  <text class="txt" x="1014" y="322">(built by the provided</text>
+  <text class="txt" x="1014" y="338">format_context)</text>
+
+  <line x1="216" y1="290" x2="232" y2="290" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="408" y1="290" x2="424" y2="290" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="600" y1="290" x2="616" y2="290" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="792" y1="290" x2="808" y2="290" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="984" y1="290" x2="1000" y2="290" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- band 1 to band 2 link -->
+  <path d="M 1034 166 C 1034 200, 1100 200, 1100 226" fill="none" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text class="txt" x="940" y="200">the index and its metadata</text>
+
+  <!-- ================= BAND 3: GENERATOR ================= -->
+  <text class="band" x="40" y="398">ANSWER — PROVIDED, FIXED FOR EVERYBODY (TASK 4)</text>
+  <rect class="box" x="40" y="412" width="1090" height="96" rx="7" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="ttl" x="56" y="436">generate(question, chunks) — deepseek-v4-flash, temperature 0 (provided code, untouchable)</text>
+  <text class="txt"  x="56" y="458">Sees the question and the chunk headers, must check company and year, answers with one number or one name, or exactly NOT_FOUND.</text>
+  <text class="txt"  x="56" y="476">It can only be as good as what retrieve() hands it: the chunk format (“Row | 31 December 2024: 507.2”) and the per-company allocation do the real work.</text>
+  <line x1="1070" y1="354" x2="1070" y2="412" stroke="#8c959f" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- ================= ABLATION SUMMARY ================= -->
+  <text class="band" x="40" y="548">WHAT EACH PIECE BUYS (ABLATION ON PUBLIC TEST, 60 QUESTIONS — SEE README FOR THE FULL TABLE)</text>
+  <rect class="box" x="40" y="562" width="530" height="150" rx="7" fill="#ffffff" stroke="#d0d7de"/>
+  <text class="txt" x="56" y="586">recall@5:  B0 naive 24% → + section chunking 83% → + metadata filter 93%</text>
+  <text class="txt" x="56" y="604">           → + tokenisation/synonyms/k1 100%</text>
+  <text class="txt" x="56" y="628">rejected (unanswerable → []):  0% until abstention → 100%</text>
+  <text class="txt" x="56" y="652">answer accuracy:  43% → 80% → 93% → 97% → 100%</text>
+  <text class="txt" x="56" y="676">table_to_text alone (V1, without section chunking) made recall worse</text>
+  <text class="txt" x="56" y="694">(20%): the recursive splitter cut rows into pieces; the layout is the point.</text>
+
+  <rect class="box" x="600" y="562" width="530" height="150" rx="7" fill="#fff3d1" stroke="#bf8700"/>
+  <text class="ttl" x="616" y="586">The two traps the design exists for</text>
+  <text class="txt" x="616" y="608">“Northgate Robotic Systems” is not “Northgate Robotics”: the parser keeps</text>
+  <text class="txt" x="616" y="626">the blended name, the filter finds no pool, retrieve returns [].</text>
+  <text class="txt" x="616" y="650">“held more cash at 31 December 2024” pulls cash flow statements whose</text>
+  <text class="txt" x="616" y="668">“net increase” rows invite wrong comparisons: slot 2 pins the balance sheet</text>
+  <text class="txt" x="616" y="686">row “Cash and cash equivalents | 31 December 2024: 507.2”.</text>
+
+  <!-- ================= LEGEND ================= -->
+  <line x1="40" y1="740" x2="1140" y2="740" stroke="#d8dee4" stroke-width="1"/>
+  <rect x="40" y="756" width="13" height="13" rx="3" fill="#f6f8fa" stroke="#8c959f"/>
+  <text class="txt" x="60" y="767">parsing / provided code</text>
+  <rect x="240" y="756" width="13" height="13" rx="3" fill="#eaf6ec" stroke="#4c9a5c"/>
+  <text class="txt" x="260" y="767">deterministic rules (no model)</text>
+  <rect x="490" y="756" width="13" height="13" rx="3" fill="#e8f1fd" stroke="#0969da"/>
+  <text class="txt" x="510" y="767">lexical retrieval</text>
+  <rect x="650" y="756" width="13" height="13" rx="3" fill="#fff3d1" stroke="#bf8700"/>
+  <text class="txt" x="670" y="767">the one LLM call allowed in retrieve (answerability check)</text>
+  <text class="txt" x="40" y="802">Model calls per run: one answerability check for 43 of the 60 questions (allowed in retrieve), the fixed generator for the rest. No embeddings, no vector store — lexical retrieval only.</text>
+</svg>

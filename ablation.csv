@@ -1,0 +1,9 @@
+level,variant,tables,docs,parse,valid,recall,kept,rejected,accuracy,points
+0,"B0 naive RAG (get_text, recursive splitter, global BM25, never [])",1.000,1.000,0.311,1.000,0.239,1.000,0.000,0.433,31.78
+1,V1 + table_to_text,1.000,1.000,0.311,1.000,0.196,1.000,0.000,0.367,30.44
+2,V2 + section chunking and contextual headers,1.000,1.000,0.311,1.000,0.826,1.000,0.000,0.800,51.34
+3,V3 + query parsing and metadata filtering,1.000,1.000,1.000,1.000,0.935,1.000,0.000,0.933,63.67
+4,"V4 + tokenisation, synonyms, noise-token drop, k1=0.4",1.000,1.000,1.000,1.000,1.000,1.000,0.000,0.967,64.33
+5,V5 + per-company retrieval for comparisons,1.000,1.000,1.000,1.000,1.000,1.000,0.000,0.967,64.33
+6,V6 + abstention (rules + answerability check),1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,75.00
+7,V7 + comparison second-slot table chunk (final system),1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,75.00
